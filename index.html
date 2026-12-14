@@ -16,9 +16,14 @@
 <body>
 <a id="go" href="jp.kyotei-pr.Kyotei.boatracesmartphone://?">タップでアプリを開く</a>
 <script>
-  var go = document.getElementById("go");
-  location.replace(go.href);                       // すぐアプリへ
-  setTimeout(function () { go.className = "show"; }, 800);   // 進めなかったときだけ、画面全体を押せる案内
+  var go = document.getElementById("go"), left = false;
+  function bye() { left = true; try { window.close(); } catch (e) {} }
+  // アプリへ移った（ページが隠れた）ら閉じる。戻ってきたときにも閉じる
+  document.addEventListener("visibilitychange", function () { if (document.hidden || left) bye(); });
+  window.addEventListener("pagehide", bye);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) bye(); });
+  location.href = go.href;                                    // すぐアプリへ
+  setTimeout(function () { if (!left) go.className = "show"; }, 1500);  // 進めなかったときだけ案内
 </script>
 </body>
 </html>
